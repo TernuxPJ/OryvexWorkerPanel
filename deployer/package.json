@@ -1,0 +1,14 @@
+{
+  "name": "oryvex-web-deployer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BPB-Wizard-style Web Deployer Worker for Oryvex Worker Panel",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.14.0"
+  }
+}

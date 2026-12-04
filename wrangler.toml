@@ -1,0 +1,24 @@
+name = "oryvex-workerpanel"
+main = "dist/worker.js"
+compatibility_date = "2026-07-10"
+compatibility_flags = ["nodejs_compat", "allow_eval_during_startup"]
+
+[placement]
+mode = "smart"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "oryvex-worker-panel-db"
+database_id = "e0f392a2-d534-4c8f-8522-692c1ae0353c"
+
+[vars]
+PANEL_NAME = "Oryvex Worker Panel"
+WORKER_NAME = "oryvex-workerpanel"
+
+[observability]
+enabled = true

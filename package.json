@@ -1,0 +1,16 @@
+{
+  "name": "oryvex-worker-panel",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Oryvex Worker Panel — Direct Cloudflare Worker VLESS/Trojan Panel with ZEUS-exact Region Changer and UI",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-obf.mjs",
+    "dev": "node scripts/build-obf.mjs && wrangler dev",
+    "deploy": "node scripts/build-obf.mjs && wrangler deploy",
+    "d1:init": "wrangler d1 execute oryvex-worker-panel-db --remote --file=./schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.14.0"
+  }
+}
