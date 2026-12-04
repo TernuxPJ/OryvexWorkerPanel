@@ -208,7 +208,9 @@ export default {
 
     // 2. Serve bundled local VexoStream fonts, logo & country flags (env.ASSETS or edge-cached GitHub raw fallback)
     if (pathname.startsWith("/assets/")) {
-      const ct = pathname.endsWith(".ttf")
+      const ct = pathname.endsWith(".woff2")
+        ? "font/woff2"
+        : pathname.endsWith(".ttf")
         ? "font/ttf"
         : (pathname.endsWith(".png") ? "image/png" : "application/octet-stream");
       if (env.ASSETS) {
@@ -221,7 +223,7 @@ export default {
           return new Response(assetRes.body, { status: assetRes.status, headers });
         }
       }
-      if (/^\/assets\/(logo\.png|fonts\/[A-Za-z0-9_-]+\.ttf|flags\/[a-z]{2}\.png)$/.test(pathname)) {
+      if (/^\/assets\/(logo\.png|fonts\/[A-Za-z0-9_-]+\.(?:woff2|ttf)|flags\/[a-z]{2}\.png)$/.test(pathname)) {
         const cache = typeof caches !== "undefined" ? caches.default : null;
         const cacheKey = new Request(url.origin + pathname, { method: "GET" });
         if (cache) {

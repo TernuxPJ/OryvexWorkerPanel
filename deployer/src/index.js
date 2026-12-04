@@ -631,9 +631,9 @@ function renderDeployerHtml(env) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Oryvex Web Deployer</title>
   <link rel="icon" type="image/png" href="/assets/logo.png">
-  <link rel="preload" as="font" type="font/ttf" href="/assets/fonts/Geist-Regular.ttf" crossorigin>
-  <link rel="preload" as="font" type="font/ttf" href="/assets/fonts/Geist-SemiBold.ttf" crossorigin>
-  <link rel="preload" as="font" type="font/ttf" href="/assets/fonts/GeistMono-Regular.ttf" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Geist-Regular.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/Geist-SemiBold.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/GeistMono-Regular.woff2" crossorigin>
   <script>
     (function(){
       var t = localStorage.getItem('ovx_dep_theme') || 'dark';
@@ -641,13 +641,13 @@ function renderDeployerHtml(env) {
     })();
   </script>
   <style>
-    @font-face { font-family: 'Geist'; src: url('/assets/fonts/Geist-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
-    @font-face { font-family: 'Geist'; src: url('/assets/fonts/Geist-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
-    @font-face { font-family: 'Geist'; src: url('/assets/fonts/Geist-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
-    @font-face { font-family: 'Geist'; src: url('/assets/fonts/Geist-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
-    @font-face { font-family: 'Geist Mono'; src: url('/assets/fonts/GeistMono-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
-    @font-face { font-family: 'Geist Mono'; src: url('/assets/fonts/GeistMono-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
-    @font-face { font-family: 'Geist Mono'; src: url('/assets/fonts/GeistMono-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+    @font-face { font-family: 'Geist'; src: url('/assets/fonts/Geist-Regular.woff2') format('woff2'), url('/assets/fonts/Geist-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Geist'; src: url('/assets/fonts/Geist-Medium.woff2') format('woff2'), url('/assets/fonts/Geist-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+    @font-face { font-family: 'Geist'; src: url('/assets/fonts/Geist-SemiBold.woff2') format('woff2'), url('/assets/fonts/Geist-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+    @font-face { font-family: 'Geist'; src: url('/assets/fonts/Geist-Bold.woff2') format('woff2'), url('/assets/fonts/Geist-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Geist Mono'; src: url('/assets/fonts/GeistMono-Regular.woff2') format('woff2'), url('/assets/fonts/GeistMono-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Geist Mono'; src: url('/assets/fonts/GeistMono-Medium.woff2') format('woff2'), url('/assets/fonts/GeistMono-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+    @font-face { font-family: 'Geist Mono'; src: url('/assets/fonts/GeistMono-SemiBold.woff2') format('woff2'), url('/assets/fonts/GeistMono-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
 
     :root {
       --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -1334,7 +1334,7 @@ export default {
     try {
       const url = new URL(request.url);
       if (url.pathname.startsWith("/assets/")) {
-        const ct = url.pathname.endsWith(".ttf") ? "font/ttf" : (url.pathname.endsWith(".png") ? "image/png" : "application/octet-stream");
+        const ct = url.pathname.endsWith(".woff2") ? "font/woff2" : pathname.endsWith(".ttf") ? "font/ttf" : (url.pathname.endsWith(".png") ? "image/png" : "application/octet-stream");
         if (env.ASSETS) {
           const res = await env.ASSETS.fetch(request);
           if (res && res.status !== 404) {
@@ -1345,7 +1345,7 @@ export default {
             return new Response(res.body, { status: res.status, headers: h });
           }
         }
-        if (/^\/assets\/(logo\.png|fonts\/[A-Za-z0-9_-]+\.ttf|flags\/[a-z]{2}\.png)$/.test(url.pathname)) {
+        if (/^\/assets\/(logo\.png|fonts\/[A-Za-z0-9_-]+\.(?:woff2|ttf)|flags\/[a-z]{2}\.png)$/.test(url.pathname)) {
           const up = await fetch("https://raw.githubusercontent.com/TernuxPJ/OryvexWorkerPanel/main/public" + url.pathname);
           if (up.ok) {
             return new Response(up.body, {
