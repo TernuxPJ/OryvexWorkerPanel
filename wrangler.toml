@@ -11,7 +11,9 @@ directory = "./public"
 binding = "ASSETS"
 run_worker_first = [
   "/*",
-  "!/assets/*"
+  "!/assets/*",
+  "!/favicon.ico",
+  "!/robots.txt"
 ]
 
 [[d1_databases]]

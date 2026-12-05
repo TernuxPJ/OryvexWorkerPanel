@@ -1,10 +1,16 @@
-# Modern Zero-Worker Caching Strategy (stale-while-revalidate + ETag)
-/assets/*
-  Cache-Control: public, max-age=300, stale-while-revalidate=86400
-
-/assets/flags/*
-  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
-
+# Modern Zero-Worker Caching Strategy (stale-while-revalidate + ETag, 0 Worker Requests)
 /assets/fonts/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+
+/assets/flags/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+  X-Content-Type-Options: nosniff
+
+/assets/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+  X-Content-Type-Options: nosniff
+
+/favicon.ico
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000

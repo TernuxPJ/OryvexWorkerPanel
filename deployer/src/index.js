@@ -1334,7 +1334,7 @@ export default {
     try {
       const url = new URL(request.url);
       if (url.pathname.startsWith("/assets/")) {
-        const ct = url.pathname.endsWith(".woff2") ? "font/woff2" : pathname.endsWith(".ttf") ? "font/ttf" : (url.pathname.endsWith(".png") ? "image/png" : "application/octet-stream");
+        const ct = url.pathname.endsWith(".woff2") ? "font/woff2" : url.pathname.endsWith(".ttf") ? "font/ttf" : (url.pathname.endsWith(".png") ? "image/png" : "application/octet-stream");
         if (env.ASSETS) {
           const res = await env.ASSETS.fetch(request);
           if (res && res.status !== 404) {
@@ -1363,7 +1363,7 @@ export default {
       if (url.pathname === "/api/delete-worker" && request.method === "POST") return handleDeleteWorker(request);
       if (url.pathname === "/" || url.pathname === "/index.html") {
         return new Response(renderDeployerHtml(env), {
-          headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+          headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300, stale-while-revalidate=86400", "X-Content-Type-Options": "nosniff" },
         });
       }
       return new Response("Not Found", { status: 404 });
